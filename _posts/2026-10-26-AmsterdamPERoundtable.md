@@ -15,17 +15,17 @@ tags:
 
 <div style="width:100%;max-width:1100px;margin:0 auto;">
   <div style="position:relative;padding-bottom:75%;height:0;overflow:hidden;">
-    <iframe id="korea-pdf-frame" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" title="Tokyo Buyside Roundtable PDF"></iframe>
+    <iframe id="korea-pdf-frame" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" title="Amsterdam PE Roundtable PDF"></iframe>
   </div>
   <p style="text-align:center;margin-top:0.5rem">
-    <a href="{{ '/assets/images/etc/Tokyo Buyside Roundtable.pdf' | relative_url }}">Open PDF in a new tab</a>
+    <a href="{{ '/assets/images/etc/AmsterdamPERoundtable.pdf' | relative_url }}">Open PDF in a new tab</a>
   </p>
 </div>
 
 <script>
   // encodeURI handles spaces/unsafe chars in the filename
-  const pdfUrl = encodeURI('{{ "/assets/images/etc/Tokyo Buyside Roundtable.pdf" | relative_url }}');
-  document.getElementById('korea-pdf-frame').src = pdfUrl;
+  const pdfUrl = encodeURI('{{ "/assets/images/etc/AmsterdamPERoundtable.pdf" | relative_url }}');
+  document.getElementById('amsterdam-pdf-frame').src = pdfUrl;
 </script>
 
 
