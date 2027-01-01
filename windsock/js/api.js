@@ -1,5 +1,5 @@
 // Network calls. Schedules come from AeroDataBox with the user's own key.
-// Weather, routes and live positions come from open services with no key.
+// Live positions come with them. Weather and usual routes come from open services with no key.
 import { ap, parseNo, ref } from './model.js';
 import { MIN, HOUR, DAY, spanMin, localDate, uid } from './util.js';
 
@@ -108,14 +108,3 @@ export async function usualRoute(no) {
   return null;
 }
 export async function photo(reg) { const a = (await adsbdb('aircraft/' + encodeURIComponent(reg)))?.aircraft; return a ? { img: a.url_photo || undefined, model: `${a.manufacturer} ${a.type}`, hex: a.mode_s } : null; }
-const LIVE = ['https://api.adsb.lol/v2'];
-/** Last transmitted position, by aircraft address when known, else by callsign. */
-export async function position(f) {
-  const q = f.ac?.hex ? `/hex/${f.ac.hex.toLowerCase()}` : `/callsign/${f.cs}`;
-  for (const b of LIVE) try {
-    const r = await get(b + q, undefined, 8000); if (!r.ok) continue;
-    const a = (await r.json()).ac?.find(x => x.lat != null); if (!a) continue;
-    return { lat: a.lat, lon: a.lon, alt: a.alt_baro === 'ground' ? 0 : a.alt_baro, gs: a.gs, trk: a.track, at: Date.now() - (a.seen_pos || 0) * 1000, reg: a.r, type: a.desc || a.t, hex: a.hex };
-  } catch { /* try the next feed */ }
-  return null;
-}

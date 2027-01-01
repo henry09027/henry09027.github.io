@@ -9,9 +9,9 @@ A flight tracker and logbook that runs entirely in the browser. No build step an
 
 ## Live data
 
-Schedules, gates and delays need an AeroDataBox key from RapidAPI or API.Market. Enter it in Settings. It is stored in that browser only. **Never commit a key to this repository.**
+Schedules, gates, delays and live positions need an AeroDataBox key from RapidAPI or API.Market. Enter it in Settings. It is stored in that browser only. **Never commit a key to this repository.**
 
-Weather, live aircraft positions and usual routes need no key.
+Weather and usual routes need no key.
 
 ## Limits of a static site
 

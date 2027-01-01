@@ -46,7 +46,7 @@ function render() {
 const routeOf = (f, o = {}) => ({ a: LL(f.dep.iata), b: LL(f.arr.iata), ...o });
 const dot = (c, o = {}) => ({ at: LL(c), label: c, href: '#/airport/' + c, ...o });
 function plane(f, href) {
-  const t = now(), p = M.phase(f, t), L = X[f.id]?.pos || f.loc;
+  const t = now(), p = M.phase(f, t), L = f.loc;
   if (L && t - L.at < 15 * MIN && ['air', 'taxi', 'boarding'].includes(p) && f.source !== 'sample') return { at: [L.lon, L.lat], trk: L.trk ?? 0, href };
   if (p !== 'air') return null; const a = LL(f.dep.iata), b = LL(f.arr.iata), at = between(a, b, M.progress(f, t)); return { at, trk: bearing(at, b), href };
 }
@@ -72,7 +72,6 @@ async function extras(f) {
   if (M.arrT(f) > t - 3 * HOUR) for (const [k, c, at] of [['depWx', f.dep.iata, M.depT(f)], ['arrWx', f.arr.iata, M.arrT(f)]]) if (!x[k]) jobs.push(A.weather(c, at).then(w => x[k] = w).catch(() => {}));
   if (f.source !== 'sample') {
     if (f.ac?.reg && !f.ac.img && !x.ph) { x.ph = 1; jobs.push(A.photo(f.ac.reg).then(r => { if (r) { f.ac.img = r.img; f.ac.model ||= r.model; f.ac.hex ||= r.hex; if (r.img) { f.ac.by = 'airport-data.com'; f.ac.url = undefined; } save(); } }).catch(() => {})); }
-    if (['air', 'taxi'].includes(M.phase(f)) && (!x.pos || t - x.pos.at > MIN)) jobs.push(A.position(f).then(q => { if (!q) return; x.pos = q; if (!f.ac?.reg && q.reg) { f.ac = { ...f.ac, reg: q.reg, model: f.ac?.model || q.type, hex: q.hex }; save(); } }));
   }
   if (jobs.length) { await Promise.all(jobs); quietRender(); }
 }
@@ -86,7 +85,7 @@ function due(f) { const t = now(); if (!S.set.key || f.source === 'sample' || ui
 async function refresh(f, loud) {
   const x = X[f.id] ||= {}; if (ui.busy.has(f.id)) return; x.tried = now(); x.err = '';
   if (f.source === 'sample') return loud && toast('Sample flights don’t update.');
-  if (!S.set.key) { x.pos = null; await extras(f); return loud && toast('Add a flight data key in Settings for live times.'); }
+  if (!S.set.key) { await extras(f); return loud && toast('Add a flight data key in Settings for live times.'); }
   ui.busy.add(f.id); quietRender();
   try {
     const L = await A.byNumber(f.no, localDate(f.dep.sched, M.ap(f.dep.iata).tz)), n = L.find(y => y.dep.iata === f.dep.iata && Math.abs(y.dep.sched - f.dep.sched) < 12 * HOUR);
