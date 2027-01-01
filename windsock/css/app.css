@@ -46,3 +46,4 @@ dialog{border:1px solid var(--rule);border-radius:6px;background:var(--bg);color
 @media(min-width:900px){#map{position:fixed;inset:0 0 0 460px;height:auto}main{width:460px;min-height:100svh;border-top:0;border-right:1px solid var(--rule);padding:24px 22px 100px}body.nomap #map{display:block}nav{right:auto;width:460px;border-right:1px solid var(--rule)}#toast{left:230px}}
 @media print{#map,nav,.btn{display:none}}
 ul.say.log.panel{padding:4px 14px}
+main:focus{outline:0}
