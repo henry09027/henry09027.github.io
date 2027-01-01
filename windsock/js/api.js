@@ -100,7 +100,7 @@ export async function weather(iata, at = Date.now()) {
   const h = r.hourly, i = h.time.findIndex(t => t * 1000 > at - 30 * MIN); if (i < 0) return null;
   return { temp: h.temperature_2m[i], code: h.weather_code[i], wind: h.wind_speed_10m[i], gust: h.wind_gusts_10m[i], dir: h.wind_direction_10m[i], vis: h.visibility[i], rain: h.precipitation_probability[i] };
 }
-const adsbdb = p => memo('a' + p, DAY, async () => { const r = await get('https://api.adsbdb.com/v1/' + p); return r.ok ? (await r.json()).response : null; });
+const adsbdb = p => memo('a' + p, DAY, async () => { const r = await get('https://api.adsbdb.com/v0/' + p); return r.ok ? (await r.json()).response : null; });
 /** Usual route for a flight number: no times, no key needed. */
 export async function usualRoute(no) {
   const p = parseNo(no); if (!p) return null;
@@ -108,7 +108,7 @@ export async function usualRoute(no) {
   return null;
 }
 export async function photo(reg) { const a = (await adsbdb('aircraft/' + encodeURIComponent(reg)))?.aircraft; return a ? { img: a.url_photo || undefined, model: `${a.manufacturer} ${a.type}`, hex: a.mode_s } : null; }
-const LIVE = ['https://api.airplanes.live/v2', 'https://api.adsb.lol/v2'];
+const LIVE = ['https://api.adsb.lol/v2'];
 /** Last transmitted position, by aircraft address when known, else by callsign. */
 export async function position(f) {
   const q = f.ac?.hex ? `/hex/${f.ac.hex.toLowerCase()}` : `/callsign/${f.cs}`;
